@@ -13,7 +13,7 @@ export const Header: React.FC = () => {
             <Scissors className="w-4.5 h-4.5 stroke-[2]" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">AudioSlice</h1>
+            <p className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">Free MP3 Cutter</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight">Cut, trim, and time audio — 100% in your browser.</p>
           </div>
         </div>

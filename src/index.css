@@ -47,11 +47,15 @@
 .dark .seo-prerender h1 {
   color: #cbd5e1;
 }
-#root:not(:empty) + .seo-prerender,
-#root:not(:empty) ~ .seo-prerender,
-body:has(#root:not(:empty)) > .seo-prerender,
-body:has(#root:not(:empty)) .seo-prerender {
+body:has(#root:not(:empty)) > section#seo-prerender {
   display: none;
+}
+
+.home-seo-guide h2 {
+  margin-top: 0.75rem;
+}
+.home-seo-guide h3 {
+  margin-top: 0.5rem;
 }
 
 .ad-slot {

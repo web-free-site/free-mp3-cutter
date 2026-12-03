@@ -160,13 +160,13 @@ export const HomeToolPage: React.FC = () => {
   return (
     <div className="space-y-8">
       <JsonLd page={SEO_PAGES[0]} />
-      {showSeo ? <HomeSeoSection /> : null}
 
       {(!fileDetails || processingState.stage === 'idle') && (
         <>
           <DropZone onFileSelected={handleFileSelected} isLoading={isAnalyzing} />
           <AdSlot slot="betweenToolContent728x90" className="ad-mid" />
           <FeaturesSection />
+          {showSeo ? <HomeSeoSection /> : null}
         </>
       )}
 

@@ -23,11 +23,56 @@
     <meta name="theme-color" content="#4f46e5" />
     <script src="https://ref.web-free.site/r.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free MP3 Cutter", "url": "https://free-mp3-cutter.web-free.site/", "description": "Cut, trim, and split MP3, WAV, M4A, FLAC, and OGG files in your browser. Waveform editor, timestamp finder, equal split. No sign-up, no server upload.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Free MP3 Cutter upload my audio to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your file stays in browser memory on your device. Cutting and encoding use FFmpeg WebAssembly locally. We do not provide a backend that receives your recordings."}},{"@type":"Question","name":"Which audio formats can I open and export?","acceptedAnswer":{"@type":"Answer","text":"Inputs include MP3, WAV, M4A, AAC, FLAC, OGG, Opus, and many other common extensions. Manual Editor exports are MP3 by default. Equal Split may keep the source format when stream copy is possible, otherwise it re-encodes."}},{"@type":"Question","name":"Is there a maximum file size?","acceptedAnswer":{"@type":"Answer","text":"Yes. Files larger than about two gigabytes are blocked. You will see a warning above about one gigabyte because decoding very large lossless files can use a lot of RAM in a single tab."}},{"@type":"Question","name":"Why does the page download something the first time I export?","acceptedAnswer":{"@type":"Answer","text":"The FFmpeg encoder ships as a WebAssembly module loaded from a public CDN on first use, then cached in your browser. That keeps the main site small while still offering professional trim and encode tools."}},{"@type":"Question","name":"Can I use this on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Modern mobile browsers on Android and iOS can load local audio files, show the waveform, and download trimmed MP3s. Performance is best on shorter files and when you are not running many heavy tabs at once."}}]}</script>
 </head>
   <body>
     <section id="seo-prerender" class="seo-prerender">
-      <h1>Free MP3 Cutter — cut and trim audio locally</h1>
-      <p>Free MP3 Cutter lets you trim, split, and export audio without uploading files to a server.</p>
+      <h1>Free MP3 Cutter — Cut and Trim Audio Online, No Upload</h1>
+      <h2>What this browser audio cutter does</h2>
+      <p>Free MP3 Cutter is a free online trimmer that runs entirely in your browser. Pick a local audio file, preview it on a waveform, set start and end points, and download the result. Decoding and encoding stay on your device using wavesurfer.js and FFmpeg WebAssembly—we do not receive your files.</p>
+      <p>You can also split long recordings into equal chunks (ZIP download), jump via timestamp lists, adjust per-clip gain, join clips, or optionally degrade audio before sharing. No sign-up, no cloud upload, and no URL import.</p>
+      <h2>How to cut an MP3 online in five steps</h2>
+      <h3>1. Open the tool and load a file</h3>
+      <p>Open the page and drag an MP3 onto the upload area, or tap to choose a file. The first export may download the FFmpeg engine (~6 MB) once; it is cached for later visits.</p>
+      <h3>2. Wait for the waveform</h3>
+      <p>The file loads into browser memory. You will see duration and a scrollable, zoomable waveform with playback controls.</p>
+      <h3>3. Choose a working mode</h3>
+      <p>Use Manual Editor for custom trims, Timestamp Finder for pasted time ranges, or Equal Split for fixed-length segments bundled in a ZIP.</p>
+      <h3>4. Set your start and end points</h3>
+      <p>Drag waveform handles or type exact times. Zoom in for tight edits, preview, build a clip list, then export.</p>
+      <h3>5. Download the cut audio</h3>
+      <p>Clips render locally and download as files. Manual Editor defaults to MP3. Split mode may stream-copy or re-encode when needed. Your original file is never modified.</p>
+      <h2>Popular use cases</h2>
+      <h3>Custom ringtones and notification sounds</h3>
+      <p>Trim a chorus or hook from a song you own, keep it under thirty seconds, and save the MP3 for your phone’s ringtone or message tone.</p>
+      <h3>Podcast and interview clips</h3>
+      <p>Pull a quotable moment for social media, remove a long intro, or split an episode into chapter-sized MP3 files without opening desktop editing software.</p>
+      <h3>Removing silence, intros, or mistakes</h3>
+      <p>Zoom into the waveform to find dead air or a false start, delete the unwanted span, and export a tighter version for publishing.</p>
+      <h3>Voice memos and phone recordings</h3>
+      <p>M4A and AAC recordings from iOS or Android can be trimmed the same way as MP3. Shorten a memo, cut out background chatter, or split a long call into parts.</p>
+      <h3>Music samples for videos and presentations</h3>
+      <p>Isolate a few seconds of licensed or royalty-free music, adjust gain if the level is low, and download an MP3 to drop into a video editor or slideshow.</p>
+      <h2>Tips for clean, accurate cuts</h2>
+      <p>Zoom the waveform for edits between words or beats, and use keyboard seek steps to nudge the playhead. Preview before export. Per-clip gain helps quiet sections; dedicated fade curves are not included.</p>
+      <p>Large WAV or FLAC files use more RAM—the tool warns above ~1 GB and blocks above ~2 GB. For smaller downloads, MP3 export is usually best. Build several clips in one session instead of reloading the source each time.</p>
+      <h2>Supported input and output formats</h2>
+      <p>Open MP3, WAV, M4A, AAC, FLAC, OGG, Opus, AIFF, and other common types. Manual Editor exports MP3 (192 kbps) by default. Equal Split may keep the source format on stream-copy cuts; unsupported codecs fall back to MP3.</p>
+      <h2>Privacy: your files stay on your device</h2>
+      <p>Audio is processed in browser memory only—we do not receive your files. Analytics and ads on the page load separately and do not need your audio. Closing the tab clears unsaved work unless you already downloaded exports.</p>
+      <h2>Browsers, phones, and tablets</h2>
+      <p>Works on recent Chrome, Edge, Firefox, Safari, and mobile browsers. Pick files from your gallery or files app; the layout fits narrow phone screens (~390px). WebAssembly is required—update old browsers for long WAV sessions.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Does Free MP3 Cutter upload my audio to a server?</h3>
+      <p>No. Your file stays in browser memory on your device. Cutting and encoding use FFmpeg WebAssembly locally. We do not provide a backend that receives your recordings.</p>
+      <h3>Which audio formats can I open and export?</h3>
+      <p>Inputs include MP3, WAV, M4A, AAC, FLAC, OGG, Opus, and many other common extensions. Manual Editor exports are MP3 by default. Equal Split may keep the source format when stream copy is possible, otherwise it re-encodes.</p>
+      <h3>Is there a maximum file size?</h3>
+      <p>Yes. Files larger than about two gigabytes are blocked. You will see a warning above about one gigabyte because decoding very large lossless files can use a lot of RAM in a single tab.</p>
+      <h3>Why does the page download something the first time I export?</h3>
+      <p>The FFmpeg encoder ships as a WebAssembly module loaded from a public CDN on first use, then cached in your browser. That keeps the main site small while still offering professional trim and encode tools.</p>
+      <h3>Can I use this on a phone?</h3>
+      <p>Yes. Modern mobile browsers on Android and iOS can load local audio files, show the waveform, and download trimmed MP3s. Performance is best on shorter files and when you are not running many heavy tabs at once.</p>
     </section>
     <div id="root"></div>
     <noscript>You need JavaScript to cut audio. See our <a href="/how-to-cut-an-mp3-in-the-browser">how-to guide</a>.</noscript>
