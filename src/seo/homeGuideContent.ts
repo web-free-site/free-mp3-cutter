@@ -140,6 +140,14 @@ export const HOME_GUIDE_SECTIONS: HomeGuideSection[] = [
   },
 ]
 
+export const HOME_SITE_GUIDES = [
+  { href: '/how-to-cut-an-mp3-in-the-browser', label: 'How to cut an MP3 in the browser' },
+  { href: '/cut-wav', label: 'Cut WAV files online' },
+  { href: '/cut-m4a', label: 'Cut M4A files online' },
+  { href: '/how-to-make-a-ringtone-from-an-mp3/', label: 'Make a ringtone from an MP3' },
+  { href: '/how-to-trim-the-silence-from-an-audio-file/', label: 'Trim silence from an audio file' },
+] as const
+
 export const HOME_GUIDE_FAQ: HomeFaqItem[] = [
   {
     q: 'Does Free MP3 Cutter upload my audio to a server?',
@@ -182,6 +190,14 @@ export function renderHomeGuideHtml(): string {
       }
     }
   }
+  parts.push('<h2>Guides</h2>')
+  parts.push('<ul>')
+  for (const g of HOME_SITE_GUIDES) {
+    parts.push(
+      `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.label)}</a></li>`,
+    )
+  }
+  parts.push('</ul>')
   parts.push('<h2>Frequently asked questions</h2>')
   for (const item of HOME_GUIDE_FAQ) {
     parts.push(`<h3>${escapeHtml(item.q)}</h3>`)

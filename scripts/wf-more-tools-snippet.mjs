@@ -1,3 +1,9 @@
+import { GUIDE_LINKS } from './guide-pages-data.mjs'
+
+const GUIDE_LIST_HTML = GUIDE_LINKS.map(
+  (g) => `      <li><a href="${g.href}">${g.label}</a></li>`,
+).join('\n')
+
 /** Shared “More free tools” block for free-mp3-cutter.web-free.site */
 export const WF_MORE_TOOLS_HTML = `
 <aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">
@@ -23,9 +29,7 @@ export const WF_MORE_TOOLS_HTML = `
   <p class="wf-mt-lead">These utilities run in your browser. Browse the full list on <a href="https://web-free.site/?ref=mp3-cutter">web-free.site</a>.</p>
   <div class="wf-mt-grid">
     <div class="wf-mt-cat wf-mt-guides"><h3>Guides on this site</h3><ul>
-      <li><a href="/how-to-cut-an-mp3-in-the-browser">How to cut an MP3 in the browser</a></li>
-      <li><a href="/cut-wav">Cut WAV files online</a></li>
-      <li><a href="/cut-m4a">Cut M4A files online</a></li>
+${GUIDE_LIST_HTML}
     </ul></div>
     <div class="wf-mt-cat"><h3>Documents &amp; writing</h3><ul>
       <li><a href="https://free-word-counter.web-free.site/?ref=mp3-cutter">Free Word Counter</a></li>

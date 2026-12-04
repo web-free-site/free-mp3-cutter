@@ -1,46 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { WF_MORE_TOOLS_HTML, CF_ANALYTICS_HTML } from './wf-more-tools-snippet.mjs'
+import { GUIDE_PAGES } from './guide-pages-data.mjs'
 
 const HOST = 'https://free-mp3-cutter.web-free.site'
-
-const guides = [
-  {
-    slug: 'how-to-cut-an-mp3-in-the-browser',
-    title: 'How to cut an MP3 in the browser',
-    description:
-      'Trim an MP3 file in your browser with Free MP3 Cutter: no upload, waveform preview, and MP3 download.',
-    steps: [
-      ['Open Free MP3 Cutter', 'Go to the home page and wait for the page to load. The first cut may download the FFmpeg engine once (~6 MB).'],
-      ['Drop your MP3', 'Drag and drop a local MP3 or choose a file. The duration and waveform appear in memory only.'],
-      ['Select the range', 'In Manual Editor mode, drag handles on the waveform or type start/end times. Preview playback before exporting.'],
-      ['Export', 'Download the trimmed MP3. The file is rendered in your browser; nothing is uploaded.'],
-    ],
-    extra: `<h2>No URL imports</h2><p>Free MP3 Cutter only works with files on your device. It does not download audio from YouTube or other links.</p>`,
-  },
-  {
-    slug: 'cut-wav',
-    title: 'Cut WAV files online (browser only)',
-    description: 'Trim WAV audio locally in the browser and export MP3 or WAV with Free MP3 Cutter.',
-    steps: [
-      ['Load a WAV file', 'Use drag-and-drop on the Free MP3 Cutter home page.'],
-      ['Trim on the waveform', 'Set start and end points in the manual editor. WAV is large; allow extra time for processing.'],
-      ['Download', 'Export defaults to MP3 for compatibility. Re-encode may take longer than stream-copy cuts.'],
-    ],
-    extra: `<h2>Large files</h2><p>WAV files can be hundreds of megabytes. The tool warns above 1 GB and blocks above 2 GB to protect your browser.</p>`,
-  },
-  {
-    slug: 'cut-m4a',
-    title: 'Cut M4A and AAC files in your browser',
-    description: 'Trim M4A/AAC recordings without uploading them. Preview, cut, and download with Free MP3 Cutter.',
-    steps: [
-      ['Add an M4A', 'Pick a local .m4a or .aac file from your phone or computer.'],
-      ['Choose a mode', 'Use Manual Editor for one cut, Timestamp Finder for time-coded marks, or Equal Split for chunks.'],
-      ['Export MP3', 'Most exports become MP3 unless stream copy keeps the original container in split mode.'],
-    ],
-    extra: `<h2>Phone recordings</h2><p>Voice memos and screen recordings often arrive as M4A. You can trim silence or split long calls locally.</p>`,
-  },
-]
 
 const sharedStyle = `
   :root { color-scheme: light dark; }
@@ -51,10 +14,13 @@ const sharedStyle = `
   .wf-guide-header nav a{font-weight:500;text-decoration:underline;margin-right:.8rem}
   .wf-guide-main h1{margin:.4rem 0 1rem;font-size:1.85rem;line-height:1.25}
   .wf-guide-main h2{margin:1.6rem 0 .5rem;font-size:1.2rem}
+  .wf-guide-main h3{margin:1.1rem 0 .35rem;font-size:1.05rem}
   .wf-guide-main p,.wf-guide-main li{margin:0 0 .75rem}
-  .wf-guide-main ol{padding-left:1.25rem}
+  .wf-guide-main ol,.wf-guide-main ul{padding-left:1.25rem}
   .wf-guide-main a{color:#0b57d0}
   .wf-guide-main .wf-cta{margin:1.5rem 0}
+  .wf-guide-faq dt{font-weight:600;margin-top:1rem}
+  .wf-guide-faq dd{margin:0 0 .5rem .8rem}
   @media (prefers-color-scheme:dark){
     body.wf-guide{background:#111;color:#f3f3f3}
     .wf-guide-header{border-bottom-color:#333}
@@ -62,13 +28,40 @@ const sharedStyle = `
   }
 `
 
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 function page(g) {
-  const url = `${HOST}/${g.slug}`
+  const pathSuffix = g.canonicalTrailingSlash ? `${g.slug}/` : g.slug
+  const url = `${HOST}/${pathSuffix}`
   const stepsHtml = g.steps
+    .map((s) => `<li><strong>${escapeHtml(s[0])}.</strong> ${escapeHtml(s[1])}</li>`)
+    .join('')
+  const introHtml = (g.intro || [g.description])
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('')
+  const sectionsHtml = (g.sections || [])
     .map(
-      (s, i) => `<li><strong>${s[0]}.</strong> ${s[1]}</li>`,
+      (sec) =>
+        `<h2>${escapeHtml(sec.h2)}</h2>${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}`,
     )
     .join('')
+  const faq = g.faq || []
+  const faqHtml =
+    faq.length > 0
+      ? `<h2>Frequently asked questions</h2><dl class="wf-guide-faq">${faq
+          .map(
+            (item) =>
+              `<dt>${escapeHtml(item.q)}</dt><dd>${escapeHtml(item.a)}</dd>`,
+          )
+          .join('')}</dl>`
+      : ''
+
   const howToLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -82,22 +75,51 @@ function page(g) {
       text: s[1],
     })),
   }
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    inLanguage: 'en',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  }
+  const faqLd =
+    faq.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        }
+      : null
+
+  const ldScripts = [
+    `<script type="application/ld+json">${JSON.stringify(articleLd)}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(howToLd)}</script>`,
+    faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${g.title}</title>
-<meta name="description" content="${g.description}">
+<title>${escapeHtml(g.title)}</title>
+<meta name="description" content="${escapeHtml(g.description)}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="${g.title}">
-<meta property="og:description" content="${g.description}">
+<meta property="og:title" content="${escapeHtml(g.title)}">
+<meta property="og:description" content="${escapeHtml(g.description)}">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">${JSON.stringify(howToLd)}</script>
+${ldScripts}
 <style>${sharedStyle}</style>
 <script src="https://ref.web-free.site/r.js" defer></script>
 <script data-cfasync="false" src="https://abscloud.org/1/0cd062487f5bd30f8553c665a12d723f"></script>
@@ -113,11 +135,12 @@ function page(g) {
   </header>
   <main class="wf-guide-main">
     <article>
-      <h1>${g.title}</h1>
-      <p>${g.description}</p>
+      <h1>${escapeHtml(g.title)}</h1>
+      ${introHtml}
       <h2>Steps</h2>
       <ol>${stepsHtml}</ol>
-      ${g.extra}
+      ${sectionsHtml}
+      ${faqHtml}
       <p class="wf-cta">Try it now on <a href="/">Free MP3 Cutter</a>.</p>
     </article>
   </main>
@@ -128,7 +151,7 @@ function page(g) {
 </html>`
 }
 
-for (const g of guides) {
+for (const g of GUIDE_PAGES) {
   const dir = path.join('public', g.slug)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'index.html'), page(g))

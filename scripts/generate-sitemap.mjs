@@ -5,6 +5,8 @@ const HOST = 'https://free-mp3-cutter.web-free.site'
 const paths = [
   '/',
   '/how-to-cut-an-mp3-in-the-browser',
+  '/how-to-make-a-ringtone-from-an-mp3/',
+  '/how-to-trim-the-silence-from-an-audio-file/',
   '/cut-wav',
   '/cut-m4a',
   '/privacy',

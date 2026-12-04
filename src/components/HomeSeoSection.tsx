@@ -3,6 +3,7 @@ import {
   HOME_GUIDE_FAQ,
   HOME_GUIDE_H1,
   HOME_GUIDE_SECTIONS,
+  HOME_SITE_GUIDES,
 } from '../seo/homeGuideContent'
 
 export const HomeSeoSection: FC = () => {
@@ -36,6 +37,22 @@ export const HomeSeoSection: FC = () => {
           ))}
         </div>
       ))}
+
+      <div className="space-y-2">
+        <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">Guides</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          {HOME_SITE_GUIDES.map((g) => (
+            <li key={g.href}>
+              <a
+                href={g.href}
+                className="text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                {g.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="space-y-2">
         <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">Frequently asked questions</h2>
